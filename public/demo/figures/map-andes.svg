@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Mapa esquemático de los Andes centrales con puntos de muestreo DEMO">
+  <rect width="520" height="420" fill="#eef4ef"/>
+  <g stroke="#cbc4b2" stroke-width=".7">
+    <line x1="0" y1="70" x2="520" y2="70"/><line x1="0" y1="170" x2="520" y2="170"/><line x1="0" y1="270" x2="520" y2="270"/><line x1="0" y1="370" x2="520" y2="370"/>
+    <line x1="90" y1="0" x2="90" y2="420"/><line x1="220" y1="0" x2="220" y2="420"/><line x1="350" y1="0" x2="350" y2="420"/><line x1="480" y1="0" x2="480" y2="420"/>
+  </g>
+  <path d="M0 0 L120 0 C110 60 90 110 120 170 C150 230 190 290 250 340 C280 370 300 400 310 420 L0 420 Z" fill="#dfe8ee"/>
+  <path d="M120 0 C110 60 90 110 120 170 C150 230 190 290 250 340 C280 370 300 400 310 420" fill="none" stroke="#5b6260" stroke-width="1.4"/>
+  <path d="M170 0 C150 70 150 120 180 180 C210 240 250 290 310 330 C340 352 360 390 370 420" fill="none" stroke="#87683f" stroke-width="22" stroke-linecap="round" opacity=".35"/>
+  <path d="M170 0 C150 70 150 120 180 180 C210 240 250 290 310 330 C340 352 360 390 370 420" fill="none" stroke="#87683f" stroke-width="1" stroke-dasharray="4 3"/>
+  <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#5b6260">
+    <text x="4" y="66">8° S</text><text x="4" y="166">10° S</text><text x="4" y="266">12° S</text><text x="94" y="414">78° W</text><text x="224" y="414">76° W</text><text x="354" y="414">74° W</text>
+    <text x="40" y="230" font-style="italic">Océano Pacífico</text><text x="360" y="120" font-style="italic">Amazonía</text>
+  </g>
+  <g stroke="#16191a" stroke-width="1.2"><circle cx="246" cy="198" r="6" fill="#a8863a"/><circle cx="256" cy="192" r="4.5" fill="#558a63"/><circle cx="238" cy="206" r="4.5" fill="#558a63"/></g>
+  <text x="262" y="214" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#16191a">Localidad tipo DEMO</text>
+  <g transform="translate(470 50)"><circle r="18" fill="#fbfaf6" stroke="#22482e"/><path d="M0 -14 L5 0 L0 14 L-5 0 Z" fill="#22482e"/><text y="-22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9">N</text></g>
+  <text x="510" y="410" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9b3326">MAPA ESQUEMÁTICO DEMO</text>
+</svg>

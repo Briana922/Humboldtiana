@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ilustración DEMO de mariposa en vista dorsal">
+  <rect width="400" height="300" fill="#fbfaf6"/>
+  <rect x="8" y="8" width="384" height="284" fill="none" stroke="#cbc4b2"/>
+  <g stroke="#16191a" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M198 120 C170 70 110 52 70 70 C56 100 74 140 120 152 C150 158 186 150 198 140 Z" fill="#3c6a86" fill-opacity=".55"/>
+    <path d="M202 120 C230 70 290 52 330 70 C344 100 326 140 280 152 C250 158 214 150 202 140 Z" fill="#3c6a86" fill-opacity=".55"/>
+    <path d="M198 146 C178 160 132 172 120 206 C128 236 168 240 186 214 C194 200 198 176 198 146 Z" fill="#3c6a86" fill-opacity=".45"/>
+    <path d="M202 146 C222 160 268 172 280 206 C272 236 232 240 214 214 C206 200 202 176 202 146 Z" fill="#3c6a86" fill-opacity=".45"/>
+  </g>
+  <g stroke="#16191a" stroke-width=".7" fill="none" opacity=".7">
+    <path d="M196 124 L90 74 M196 128 L80 104 M196 132 L104 140 M196 136 L140 150"/>
+    <path d="M204 124 L310 74 M204 128 L320 104 M204 132 L296 140 M204 136 L260 150"/>
+    <path d="M196 152 L134 200 M196 158 L160 226 M204 152 L266 200 M204 158 L240 226"/>
+  </g>
+  <g fill="#16191a" stroke="none">
+    <path d="M70 70 C64 82 62 96 66 106 L84 96 Z" opacity=".75"/><path d="M330 70 C336 82 338 96 334 106 L316 96 Z" opacity=".75"/>
+    <circle cx="120" cy="196" r="5" fill="#fbfaf6" stroke="#16191a"/><circle cx="280" cy="196" r="5" fill="#fbfaf6" stroke="#16191a"/>
+  </g>
+  <ellipse cx="200" cy="150" rx="5" ry="40" fill="#2b3030"/>
+  <circle cx="200" cy="108" r="6" fill="#2b3030"/>
+  <path d="M197 104 C190 80 180 66 170 60 M203 104 C210 80 220 66 230 60" stroke="#16191a" stroke-width="1.3" fill="none"/>
+  <circle cx="170" cy="60" r="2.5" fill="#16191a"/><circle cx="230" cy="60" r="2.5" fill="#16191a"/>
+  <text x="24" y="34" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#16191a">Morpho sp. DEMO-A</text>
+  <text x="24" y="50" font-family="IBM Plex Mono, monospace" font-size="9" fill="#87683f">LÁM. DEMO · vista dorsal</text>
+  <text x="24" y="280" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9b3326">ILUSTRACIÓN DEMO — NO ES UN ESPÉCIMEN REAL</text>
+</svg>

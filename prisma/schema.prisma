@@ -1,0 +1,712 @@
+// =============================================================================
+// HUMBOLDTIANA — Modelo de datos
+// Revista Internacional de Biodiversidad, Historia Natural y Ciencias de la Vida
+//
+// Convenciones:
+//  - Los modelos usan PascalCase en Prisma y se mapean a tablas snake_case en
+//    PostgreSQL (@@map), siguiendo las entidades de la especificación:
+//    users, authors, manuscripts, reviewers, reviews, articles, issues, volumes,
+//    taxa, localities, figures, tables, references, files, editorial_decisions.
+//  - `isDemo` marca todo registro ficticio de demostración.
+// =============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// -----------------------------------------------------------------------------
+// Enumeraciones
+// -----------------------------------------------------------------------------
+
+enum Role {
+  AUTHOR
+  REVIEWER
+  EDITOR
+  EDITOR_IN_CHIEF
+}
+
+enum ArticleType {
+  ORIGINAL_ARTICLE // Artículo original
+  SCIENTIFIC_NOTE // Nota científica
+  REVIEW // Revisión
+  SHORT_COMMUNICATION // Comunicación breve
+  BIODIVERSITY_INVENTORY // Inventario de biodiversidad
+  NEW_RECORD // Registro nuevo
+  TAXONOMIC_NOTE // Nota taxonómica
+  SPECIES_DESCRIPTION // Descripción de especie
+  NATURAL_HISTORY // Historia natural
+  PERSPECTIVE // Perspectiva
+  EDITORIAL // Editorial
+}
+
+enum Discipline {
+  TAXONOMY
+  SYSTEMATICS
+  ZOOLOGY
+  BOTANY
+  MYCOLOGY
+  ENTOMOLOGY
+  ECOLOGY
+  BIOGEOGRAPHY
+  EVOLUTION
+  CONSERVATION
+  BIODIVERSITY
+  NATURAL_HISTORY
+  PALEONTOLOGY
+  LIMNOLOGY
+  TROPICAL_BIOLOGY
+  BIODIVERSITY_INFORMATICS
+  BIOLOGICAL_COLLECTIONS
+  MUSEOLOGY
+  EXPLORATION
+}
+
+enum ManuscriptStatus {
+  SUBMITTED // Enviado
+  EDITORIAL_EVALUATION // Evaluación editorial
+  UNDER_REVIEW // En revisión
+  MAJOR_REVISION // Revisión mayor
+  MINOR_REVISION // Revisión menor
+  ACCEPTED // Aceptado
+  PROOFREADING // Corrección de pruebas
+  PUBLISHED // Publicado
+  ARCHIVED // Archivado
+  REJECTED // Rechazado
+  WITHDRAWN // Retirado por los autores
+}
+
+enum ReviewStatus {
+  INVITED
+  ACCEPTED
+  DECLINED
+  SUBMITTED
+  CANCELLED
+}
+
+enum Recommendation {
+  ACCEPT
+  MINOR_REVISION
+  MAJOR_REVISION
+  REJECT
+}
+
+enum DecisionType {
+  ACCEPT
+  MINOR_REVISION
+  MAJOR_REVISION
+  REJECT
+  DESK_REJECT
+}
+
+enum FileKind {
+  MANUSCRIPT
+  FIGURE
+  SUPPLEMENTARY
+  REVISION
+  RESPONSE_LETTER
+  REVIEW_REPORT
+  ARTICLE_PDF
+  ISSUE_PDF
+  COVER
+  PROOF
+}
+
+enum TaxonRank {
+  KINGDOM
+  PHYLUM
+  CLASS
+  ORDER
+  FAMILY
+  SUBFAMILY
+  TRIBE
+  GENUS
+  SPECIES
+  SUBSPECIES
+  CLADE // Grupos sin rango formal (p. ej. Angiospermae)
+}
+
+enum LocalityKind {
+  SAMPLING_SITE // Punto de muestreo
+  TYPE_LOCALITY // Localidad tipo
+  EXPEDITION // Expedición / transecto
+  RECORD // Registro de especie
+  STUDY_AREA // Área de estudio
+}
+
+enum ArticleTaxonRole {
+  NEW_TAXON // Taxón nuevo descrito en el artículo
+  NEW_RECORD // Nuevo registro geográfico
+  STUDIED // Taxón estudiado
+  MENTIONED // Mencionado
+}
+
+enum IssueStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+}
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+  RETRACTED
+}
+
+// -----------------------------------------------------------------------------
+// Usuarios, autores y revisores
+// -----------------------------------------------------------------------------
+
+/// Cuenta de usuario de la plataforma. Un usuario puede tener varios roles.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  roles        Json
+  active       Boolean  @default(true)
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  lastLoginAt  DateTime?
+
+  author             Author?
+  reviewerProfile    Reviewer?
+  submittedManuscripts Manuscript[]     @relation("SubmittedBy")
+  handledManuscripts   Manuscript[]     @relation("HandlingEditor")
+  reviews              Review[]
+  decisions            EditorialDecision[]
+  statusChanges        ManuscriptStatusEvent[]
+  uploadedFiles        StoredFile[]
+  revisions            ManuscriptRevision[]
+  boardMemberships     EditorialBoardMember[]
+  notifications        Notification[]
+  passwordResetTokens  PasswordResetToken[]
+
+  @@map("users")
+}
+
+/// Perfil público de autor (puede existir sin cuenta de usuario).
+model Author {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  givenName   String
+  familyName  String
+  orcid       String?  @unique
+  email       String?
+  affiliation String?
+  country     String?
+  biography   String?
+  isDemo      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId   String?          @unique
+  user     User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  articles ArticleAuthor[]
+
+  @@index([familyName])
+  @@map("authors")
+}
+
+/// Perfil de revisor: áreas de experticia y disponibilidad.
+model Reviewer {
+  id         String       @id @default(cuid())
+  userId     String       @unique
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expertise  Json
+  disciplines Json
+  available  Boolean      @default(true)
+  notes      String?
+  createdAt  DateTime     @default(now())
+
+  @@map("reviewers")
+}
+
+model EditorialBoardMember {
+  id        String  @id @default(cuid())
+  userId    String?
+  user      User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name      String
+  position  String // p. ej. "Editor en jefe", "Editor de sección: Micología"
+  affiliation String?
+  country   String?
+  orcid     String?
+  order     Int     @default(0)
+  isDemo    Boolean @default(false)
+
+  @@map("editorial_board")
+}
+
+// -----------------------------------------------------------------------------
+// Volúmenes, números y artículos publicados
+// -----------------------------------------------------------------------------
+
+model Volume {
+  id        String   @id @default(cuid())
+  number    Int      @unique
+  year      Int
+  isDemo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  issues    Issue[]
+
+  @@map("volumes")
+}
+
+model Issue {
+  id          String      @id @default(cuid())
+  volumeId    String
+  volume      Volume      @relation(fields: [volumeId], references: [id], onDelete: Restrict)
+  number      Int
+  year        Int
+  title       String? // Número temático opcional
+  description String?
+  coverImage  String? // Ruta pública de la portada
+  coverCaption String?
+  doi         String?     @unique
+  doiIsExample Boolean    @default(true)
+  status      IssueStatus @default(DRAFT)
+  publishedAt DateTime?
+  isDemo      Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  articles Article[]
+
+  @@unique([volumeId, number])
+  @@map("issues")
+}
+
+/// Artículo publicado (o en preparación para publicarse).
+/// Los campos DOI, título, autores, año, volumen, número, páginas, URL y fecha
+/// de publicación quedan disponibles para el registro DOI (Crossref/DataCite).
+model Article {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  title         String
+  titleEn       String?
+  type          ArticleType
+  status        ArticleStatus @default(DRAFT)
+  disciplines   Json
+  abstract      String // Resumen (español)
+  abstractEn    String? // Abstract (inglés)
+  keywords      Json
+  keywordsEn    Json
+  regions       Json // Andes, Amazonía, Neotrópico…
+  /// Texto completo estructurado: [{ id, title, content }] (content admite *cursiva* y **negrita**)
+  body          Json
+  issueId       String?
+  issue         Issue?        @relation(fields: [issueId], references: [id], onDelete: SetNull)
+  orderInIssue  Int           @default(0)
+  firstPage     Int?
+  lastPage      Int?
+  elocationId   String?
+  doi           String?       @unique
+  doiIsExample  Boolean       @default(true)
+  url           String? // URL canónica
+  language      String        @default("es")
+  license       String        @default("CC-BY-4.0")
+  receivedAt    DateTime?
+  revisedAt     DateTime?
+  acceptedAt    DateTime?
+  publishedAt   DateTime?
+  funding       String?
+  conflicts     String?
+  contributions String? // Declaración CRediT
+  dataAvailability String?
+  acknowledgements String?
+  correspondingEmail String?
+  /// Texto normalizado para búsqueda (título, resúmenes, palabras clave, taxones, regiones, autores)
+  searchText    String        @default("")
+  views         Int           @default(0)
+  downloads     Int           @default(0)
+  isDemo        Boolean       @default(false)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  manuscriptId String?    @unique
+  manuscript   Manuscript? @relation(fields: [manuscriptId], references: [id], onDelete: SetNull)
+
+  authors     ArticleAuthor[]
+  figures     Figure[]
+  tables      ArticleTable[]
+  references  Reference[]
+  files       StoredFile[]
+  taxa        ArticleTaxon[]
+  localities  Locality[]
+  records     SpeciesRecord[]
+  supplementary SupplementaryMaterial[]
+
+  @@index([status, publishedAt])
+  @@index([type])
+  @@map("articles")
+}
+
+model ArticleAuthor {
+  articleId       String
+  article         Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  authorId        String
+  author          Author  @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  order           Int
+  isCorresponding Boolean @default(false)
+  /// Afiliación en el momento de la publicación (puede diferir de la actual)
+  affiliation     String?
+  creditRoles     Json
+
+  @@id([articleId, authorId])
+  @@map("article_authors")
+}
+
+model Figure {
+  id        String   @id @default(cuid())
+  articleId String
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  label     String // "Figura 1"
+  caption   String
+  imageUrl  String
+  altText   String?
+  credit    String?
+  order     Int      @default(0)
+
+  @@map("figures")
+}
+
+/// Tabla de un artículo. `columns` es un arreglo de encabezados y `rows` una matriz de celdas.
+model ArticleTable {
+  id        String  @id @default(cuid())
+  articleId String
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  label     String
+  caption   String
+  columns   Json
+  rows      Json
+  notes     String?
+  order     Int     @default(0)
+
+  @@map("tables")
+}
+
+model Reference {
+  id        String  @id @default(cuid())
+  articleId String
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  order     Int
+  text      String
+  doi       String?
+  url       String?
+
+  @@map("references")
+}
+
+model SupplementaryMaterial {
+  id          String  @id @default(cuid())
+  articleId   String
+  article     Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  label       String
+  description String
+  format      String // CSV, XLSX, FASTA, Darwin Core Archive…
+  url         String? // Repositorio externo (Zenodo, GBIF IPT, GenBank…)
+  fileId      String? @unique
+  file        StoredFile? @relation(fields: [fileId], references: [id], onDelete: SetNull)
+
+  @@map("supplementary_materials")
+}
+
+// -----------------------------------------------------------------------------
+// Biodiversidad: taxones, localidades y registros
+// -----------------------------------------------------------------------------
+
+model Taxon {
+  id             String    @id @default(cuid())
+  scientificName String
+  authorship     String?
+  rank           TaxonRank
+  commonName     String?
+  description    String?
+  distribution   String?
+  imageUrl       String?
+  imageCredit    String?
+  parentId       String?
+  parent         Taxon?    @relation("TaxonTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children       Taxon[]   @relation("TaxonTree")
+  /// Identificadores en fuentes externas: { gbif, col, inaturalist, ncbi, bold }
+  externalIds    Json?
+  isDemo         Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+
+  articles ArticleTaxon[]
+  records  SpeciesRecord[]
+
+  @@unique([scientificName, rank])
+  @@index([parentId])
+  @@map("taxa")
+}
+
+model ArticleTaxon {
+  articleId String
+  article   Article          @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  taxonId   String
+  taxon     Taxon            @relation(fields: [taxonId], references: [id], onDelete: Cascade)
+  role      ArticleTaxonRole @default(STUDIED)
+
+  @@id([articleId, taxonId])
+  @@map("article_taxa")
+}
+
+model Locality {
+  id          String       @id @default(cuid())
+  name        String
+  kind        LocalityKind
+  country     String
+  region      String?
+  latitude    Float
+  longitude   Float
+  elevationM  Int?
+  /// Geometría opcional (GeoJSON) para transectos de expediciones o áreas
+  geometry    Json?
+  description String?
+  articleId   String?
+  article     Article?     @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  isDemo      Boolean      @default(false)
+
+  records SpeciesRecord[]
+
+  @@index([latitude, longitude])
+  @@map("localities")
+}
+
+/// Registro de ocurrencia (compatible con Darwin Core: occurrenceID, basisOfRecord, eventDate…)
+model SpeciesRecord {
+  id             String    @id @default(cuid())
+  taxonId        String
+  taxon          Taxon     @relation(fields: [taxonId], references: [id], onDelete: Cascade)
+  localityId     String
+  locality       Locality  @relation(fields: [localityId], references: [id], onDelete: Cascade)
+  articleId      String?
+  article        Article?  @relation(fields: [articleId], references: [id], onDelete: SetNull)
+  basisOfRecord  String    @default("PreservedSpecimen")
+  eventDate      DateTime?
+  recordedBy     String?
+  catalogNumber  String?
+  institutionCode String?
+  individualCount Int?
+  remarks        String?
+  isDemo         Boolean   @default(false)
+
+  @@map("records")
+}
+
+// -----------------------------------------------------------------------------
+// Manuscritos y gestión editorial
+// -----------------------------------------------------------------------------
+
+model Manuscript {
+  id              String           @id @default(cuid())
+  code            String           @unique // HUMB-2027-0001
+  title           String
+  type            ArticleType
+  abstract        String
+  keywords        Json
+  disciplines     Json
+  /// Lista de autores declarada en el envío: [{ name, affiliation, orcid, email, corresponding }]
+  authorsData     Json
+  coverLetter     String?
+  conflicts       String
+  funding         String?
+  dataAvailability String
+  ethicsStatement String?
+  status          ManuscriptStatus @default(SUBMITTED)
+  currentVersion  Int              @default(1)
+  round           Int              @default(1)
+  isDemo          Boolean          @default(false)
+  submittedAt     DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  submittedById    String
+  submittedBy      User    @relation("SubmittedBy", fields: [submittedById], references: [id], onDelete: Restrict)
+  handlingEditorId String?
+  handlingEditor   User?   @relation("HandlingEditor", fields: [handlingEditorId], references: [id], onDelete: SetNull)
+
+  files     StoredFile[]
+  reviews   Review[]
+  decisions EditorialDecision[]
+  events    ManuscriptStatusEvent[]
+  revisions ManuscriptRevision[]
+  article   Article?
+
+  @@index([status])
+  @@map("manuscripts")
+}
+
+/// Secuencia anual para generar identificadores HUMB-AAAA-NNNN sin colisiones.
+model ManuscriptSequence {
+  year Int @id
+  last Int @default(0)
+
+  @@map("manuscript_sequences")
+}
+
+model ManuscriptStatusEvent {
+  id           String            @id @default(cuid())
+  manuscriptId String
+  manuscript   Manuscript        @relation(fields: [manuscriptId], references: [id], onDelete: Cascade)
+  fromStatus   ManuscriptStatus?
+  toStatus     ManuscriptStatus
+  note         String?
+  actorId      String?
+  actor        User?             @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt    DateTime          @default(now())
+
+  @@index([manuscriptId, createdAt])
+  @@map("manuscript_status_events")
+}
+
+/// Versión corregida enviada por los autores en respuesta a una decisión.
+model ManuscriptRevision {
+  id             String     @id @default(cuid())
+  manuscriptId   String
+  manuscript     Manuscript @relation(fields: [manuscriptId], references: [id], onDelete: Cascade)
+  version        Int
+  responseLetter String
+  submittedById  String
+  submittedBy    User       @relation(fields: [submittedById], references: [id], onDelete: Restrict)
+  createdAt      DateTime   @default(now())
+
+  @@unique([manuscriptId, version])
+  @@map("manuscript_revisions")
+}
+
+model Review {
+  id               String          @id @default(cuid())
+  manuscriptId     String
+  manuscript       Manuscript      @relation(fields: [manuscriptId], references: [id], onDelete: Cascade)
+  reviewerId       String
+  reviewer         User            @relation(fields: [reviewerId], references: [id], onDelete: Restrict)
+  round            Int             @default(1)
+  status           ReviewStatus    @default(INVITED)
+  recommendation   Recommendation?
+  commentsToAuthor String?
+  commentsToEditor String?
+  invitedAt        DateTime        @default(now())
+  respondedAt      DateTime?
+  dueAt            DateTime?
+  submittedAt      DateTime?
+  isDemo           Boolean         @default(false)
+
+  files StoredFile[]
+
+  @@unique([manuscriptId, reviewerId, round])
+  @@map("reviews")
+}
+
+model EditorialDecision {
+  id           String       @id @default(cuid())
+  manuscriptId String
+  manuscript   Manuscript   @relation(fields: [manuscriptId], references: [id], onDelete: Cascade)
+  editorId     String
+  editor       User         @relation(fields: [editorId], references: [id], onDelete: Restrict)
+  decision     DecisionType
+  round        Int
+  letter       String
+  createdAt    DateTime     @default(now())
+
+  @@map("editorial_decisions")
+}
+
+/// Archivo almacenado (manuscritos, figuras, suplementos, informes, PDF…).
+/// `storageKey` es la clave en el proveedor de almacenamiento (disco local, S3…).
+model StoredFile {
+  id           String    @id @default(cuid())
+  kind         FileKind
+  originalName String
+  mimeType     String
+  sizeBytes    Int
+  storageKey   String    @unique
+  sha256       String?
+  version      Int       @default(1)
+  createdAt    DateTime  @default(now())
+
+  uploadedById String?
+  uploadedBy   User?       @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  manuscriptId String?
+  manuscript   Manuscript? @relation(fields: [manuscriptId], references: [id], onDelete: Cascade)
+  reviewId     String?
+  review       Review?     @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  articleId    String?
+  article      Article?    @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  supplementary SupplementaryMaterial?
+
+  @@index([manuscriptId])
+  @@map("files")
+}
+
+// -----------------------------------------------------------------------------
+// Contenido institucional
+// -----------------------------------------------------------------------------
+
+model Policy {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  summary   String
+  /// Cuerpo en Markdown restringido (encabezados ##, listas -, párrafos, *cursiva*, **negrita**)
+  body      String
+  order     Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  @@map("policies")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
+
+/// Notificaciones editoriales en el panel (invitaciones, decisiones, envíos, publicación).
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  href      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, read, createdAt])
+  @@map("notifications")
+}
+
+/// Token de un solo uso para recuperación de contraseña.
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, expiresAt])
+  @@map("password_reset_tokens")
+}
+
+/// Contenido de los archivos cuando STORAGE_DRIVER=database (alojamientos sin disco persistente).
+model FileBlob {
+  key       String   @id
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@map("file_blobs")
+}

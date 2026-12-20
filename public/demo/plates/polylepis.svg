@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ilustración DEMO de árbol de Polylepis">
+  <rect width="400" height="300" fill="#fbfaf6"/>
+  <rect x="8" y="8" width="384" height="284" fill="none" stroke="#cbc4b2"/>
+  <path d="M20 250 C120 236 260 240 380 252 L380 292 L20 292 Z" fill="#efe6da"/>
+  <path d="M196 250 C190 214 204 190 186 160 C176 144 182 126 196 112 M200 250 C210 220 222 190 236 172 C246 158 262 150 276 146 M190 200 C170 190 150 176 136 164" stroke="#87683f" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M190 236 l8 -6 M194 214 l-8 -4 M200 196 l8 -2 M214 214 l8 -4" stroke="#c3a882" stroke-width="2"/>
+  <g fill="#558a63" stroke="#2c5a39" stroke-width="1.2">
+    <ellipse cx="196" cy="100" rx="46" ry="26"/><ellipse cx="276" cy="136" rx="40" ry="22"/><ellipse cx="132" cy="152" rx="36" ry="20"/>
+    <ellipse cx="236" cy="96" rx="30" ry="18" fill="#7fab8a"/><ellipse cx="160" cy="122" rx="26" ry="15" fill="#7fab8a"/>
+  </g>
+  <text x="24" y="34" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#16191a">Polylepis sp.</text>
+  <text x="24" y="50" font-family="IBM Plex Mono, monospace" font-size="9" fill="#87683f">LÁM. DEMO · hábito y corteza exfoliante</text>
+  <text x="24" y="280" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9b3326">ILUSTRACIÓN DEMO</text>
+</svg>

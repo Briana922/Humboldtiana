@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ilustración DEMO de rana de lluvia">
+  <rect width="400" height="300" fill="#fbfaf6"/>
+  <rect x="8" y="8" width="384" height="284" fill="none" stroke="#cbc4b2"/>
+  <path d="M60 236 C120 226 300 224 350 236" stroke="#558a63" stroke-width="2" fill="none"/>
+  <path d="M90 236 C120 200 170 190 200 196 C250 182 300 196 312 232" fill="#d6e5d9" stroke="#2c5a39" stroke-width="1.2" opacity=".6"/>
+  <g stroke="#16191a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cuerpo -->
+    <path d="M128 176 C126 140 160 118 204 118 C246 118 280 136 290 162 C296 180 284 196 262 200 L160 202 C140 200 130 190 128 176 Z" fill="#a6845a"/>
+    <!-- cabeza -->
+    <path d="M262 132 C282 126 306 132 318 146 C322 156 312 166 296 168 L276 166" fill="#a6845a"/>
+    <circle cx="288" cy="138" r="10" fill="#c9ad6a"/><circle cx="290" cy="138" r="5" fill="#16191a"/>
+    <path d="M300 156 C306 158 312 156 316 152" fill="none"/>
+    <!-- marcas en W -->
+    <path d="M186 140 l10 12 l10 -10 l10 10 l10 -12" fill="none" stroke="#4f3c25" stroke-width="2.2"/>
+    <!-- patas traseras -->
+    <path d="M150 196 C130 210 132 228 160 230 L200 232" fill="#a6845a"/>
+    <path d="M200 232 l10 -4 M200 232 l12 2 M200 232 l8 6" fill="none"/>
+    <!-- pata delantera -->
+    <path d="M262 196 L270 222 L282 230" fill="none"/>
+    <path d="M282 230 l8 -4 M282 230 l10 2 M282 230 l6 7" fill="none"/>
+  </g>
+  <g fill="#16191a"><circle cx="290" cy="226" r="2.6"/><circle cx="292" cy="232" r="2.6"/><circle cx="288" cy="237" r="2.6"/><circle cx="210" cy="228" r="2.6"/><circle cx="212" cy="234" r="2.6"/><circle cx="208" cy="238" r="2.6"/></g>
+  <text x="24" y="34" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#16191a">Pristimantis exemplaris</text>
+  <text x="24" y="50" font-family="IBM Plex Mono, monospace" font-size="9" fill="#87683f">LÁM. DEMO · vista dorsolateral · discos digitales</text>
+  <text x="24" y="280" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9b3326">ILUSTRACIÓN DEMO — NO ES UN ESPÉCIMEN REAL</text>
+</svg>

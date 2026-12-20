@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ilustración DEMO de Puya con inflorescencia">
+  <rect width="400" height="300" fill="#fbfaf6"/>
+  <rect x="8" y="8" width="384" height="284" fill="none" stroke="#cbc4b2"/>
+  <path d="M200 236 L200 70" stroke="#558a63" stroke-width="10" stroke-linecap="round"/>
+  <g fill="#c9ad6a" stroke="#87683f" stroke-width=".8">
+    <circle cx="190" cy="80" r="5"/><circle cx="210" cy="90" r="5"/><circle cx="190" cy="102" r="5"/><circle cx="210" cy="114" r="5"/>
+    <circle cx="190" cy="126" r="5"/><circle cx="210" cy="138" r="5"/><circle cx="190" cy="150" r="5"/><circle cx="210" cy="162" r="5"/><circle cx="190" cy="174" r="5"/>
+  </g>
+  <g stroke="#2c5a39" stroke-width="1.4" fill="#7fab8a">
+    <path d="M200 240 C170 226 130 218 96 222 C130 232 168 238 200 244 Z"/><path d="M200 240 C230 226 270 218 304 222 C270 232 232 238 200 244 Z"/>
+    <path d="M200 240 C180 214 152 196 124 190 C150 214 176 232 200 244 Z"/><path d="M200 240 C220 214 248 196 276 190 C250 214 224 232 200 244 Z"/>
+    <path d="M200 240 C194 214 186 200 176 188 C182 214 190 232 200 244 Z"/><path d="M200 240 C206 214 214 200 224 188 C218 214 210 232 200 244 Z"/>
+  </g>
+  <path d="M40 252 C140 244 260 244 360 252" stroke="#a6845a" stroke-width="1.5" fill="none"/>
+  <text x="24" y="34" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#16191a">Puya sp.</text>
+  <text x="24" y="50" font-family="IBM Plex Mono, monospace" font-size="9" fill="#87683f">LÁM. DEMO · roseta e inflorescencia</text>
+  <text x="24" y="280" font-family="IBM Plex Mono, monospace" font-size="9" fill="#9b3326">ILUSTRACIÓN DEMO</text>
+</svg>

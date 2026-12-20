@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Portada DEMO Humboldtiana Volumen 1 Número 2">
+  <defs>
+    <g id="peaks">
+      <path d="M0 640 L110 520 L170 560 L260 430 L330 500 L410 390 L520 560 L600 520 L600 800 L0 800 Z" fill="#2c5a39"/>
+      <path d="M0 700 L90 610 L180 660 L300 560 L420 650 L520 600 L600 650 L600 800 L0 800 Z" fill="#1a3824"/>
+    </g>
+  </defs>
+  <rect width="600" height="800" fill="#12281a"/>
+  <g stroke="#a8863a" stroke-width=".6" opacity=".35">
+    <line x1="0" y1="300" x2="600" y2="300"/><line x1="0" y1="400" x2="600" y2="400"/><line x1="0" y1="500" x2="600" y2="500"/>
+    <line x1="150" y1="250" x2="150" y2="800"/><line x1="300" y1="250" x2="300" y2="800"/><line x1="450" y1="250" x2="450" y2="800"/>
+  </g>
+  <g fill="none" stroke="#c9ad6a" stroke-width="1" opacity=".5">
+    <path d="M40 360 C140 330 220 380 320 350 S500 330 560 360"/><path d="M40 390 C140 360 220 410 320 380 S500 360 560 390"/>
+  </g>
+  <use href="#peaks"/><g transform="translate(360 430)" stroke="#c9ad6a" stroke-width="2" fill="none"><path d="M0 40 C14 20 50 14 66 30 C78 44 70 66 48 72 C28 76 8 66 0 40 Z" fill="#558a63"/><path d="M0 40 L-44 32"/><path d="M26 30 C36 -14 68 -50 116 -68 C104 -28 82 10 42 38 Z" fill="#7fab8a"/></g>
+  <rect x="0" y="0" width="600" height="250" fill="#fbfaf6"/>
+  <text x="48" y="104" font-family="Georgia, serif" font-weight="700" font-size="58" letter-spacing="4" fill="#12281a">HUMBOLDTIANA</text>
+  <text x="50" y="136" font-family="IBM Plex Sans, Helvetica, sans-serif" font-size="13" fill="#5b6260">Revista Internacional de Biodiversidad, Historia Natural</text>
+  <text x="50" y="154" font-family="IBM Plex Sans, Helvetica, sans-serif" font-size="13" fill="#5b6260">y Ciencias de la Vida</text>
+  <line x1="50" y1="180" x2="550" y2="180" stroke="#a8863a"/>
+  <text x="50" y="214" font-family="IBM Plex Mono, monospace" font-size="15" fill="#22482e">VOL. 1 · NÚM. 2 · SEPTIEMBRE 2027</text>
+  <text x="48" y="300" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#efe5c8">Gradientes, interacciones y colecciones</text>
+  <text x="50" y="770" font-family="IBM Plex Mono, monospace" font-size="12" fill="#efe5c8">NÚMERO DE DEMOSTRACIÓN · CONTENIDO FICTICIO</text>
+</svg>

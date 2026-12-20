@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" role="img" aria-label="Perfil altitudinal andino y pisos ecológicos de muestreo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f5ee"/>
+      <stop offset="100%" stop-color="#eef4ef"/>
+    </linearGradient>
+    <clipPath id="slope">
+      <path d="M74 405 L160 360 L250 320 L345 258 L440 198 L530 132 L595 96 L650 144 L735 230 L795 285 L795 405 Z"/>
+    </clipPath>
+  </defs>
+  <rect width="840" height="480" fill="#f8f5ee"/>
+  <rect x="16" y="16" width="808" height="448" fill="url(#sky)" stroke="#e3e3de" rx="8"/>
+  <text x="74" y="50" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#12281a">Gradiente altitudinal amazónico–andino y cinturones de vegetación</text>
+  <text x="74" y="69" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#5a5f63">Perfil esquemático inspirado en Humboldt y Bonpland (1807) con estaciones de muestreo DEMO</text>
+
+  <!-- Altitude bands inside mountain -->
+  <g clip-path="url(#slope)">
+    <rect x="74" y="90" width="721" height="58" fill="#ffffff"/>
+    <rect x="74" y="148" width="721" height="62" fill="#e6dccb"/>
+    <rect x="74" y="210" width="721" height="68" fill="#adcbb4"/>
+    <rect x="74" y="278" width="721" height="64" fill="#558a63"/>
+    <rect x="74" y="342" width="721" height="68" fill="#1f462b"/>
+  </g>
+  <path d="M74 405 L160 360 L250 320 L345 258 L440 198 L530 132 L595 96 L650 144 L735 230 L795 285" fill="none" stroke="#12281a" stroke-width="2"/>
+
+  <!-- Horizontal elevation reference lines -->
+  <g stroke="#a8863a" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.8">
+    <line x1="74" y1="148" x2="795" y2="148"/>
+    <line x1="74" y1="210" x2="795" y2="210"/>
+    <line x1="74" y1="278" x2="795" y2="278"/>
+    <line x1="74" y1="342" x2="795" y2="342"/>
+  </g>
+
+  <!-- Elevation axis -->
+  <line x1="74" y1="92" x2="74" y2="405" stroke="#2a2d2f" stroke-width="1.3"/>
+  <line x1="74" y1="405" x2="795" y2="405" stroke="#2a2d2f" stroke-width="1.3"/>
+  <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2a2d2f" text-anchor="end">
+    <text x="66" y="152">4500 m</text>
+    <text x="66" y="214">3500 m</text>
+    <text x="66" y="282">2200 m</text>
+    <text x="66" y="346">1200 m</text>
+    <text x="66" y="408">300 m</text>
+  </g>
+
+  <!-- Zone labels -->
+  <g font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600">
+    <text x="86" y="138" fill="#5a5f63">Zona nival y glaciar (&gt;4500 m)</text>
+    <text x="86" y="200" fill="#6b5131">Puna, páramo y bosques de Polylepis (3500–4500 m)</text>
+    <text x="86" y="268" fill="#1a3824">Bosque montano nublado (2200–3500 m)</text>
+    <text x="86" y="332" fill="#1a3824">Bosque premontano (1200–2200 m)</text>
+    <text x="86" y="392" fill="#efe5c8">Piedemonte y llanura amazónica (&lt;1200 m)</text>
+  </g>
+
+  <!-- Sampling stations -->
+  <g fill="#c9ad6a" stroke="#12281a" stroke-width="1.8">
+    <circle cx="176" cy="353" r="6"/>
+    <circle cx="268" cy="308" r="6"/>
+    <circle cx="356" cy="251" r="6"/>
+    <circle cx="442" cy="196" r="6"/>
+    <circle cx="526" cy="135" r="6"/>
+  </g>
+  <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#12281a">
+    <text x="184" y="348">900 m</text>
+    <text x="276" y="302">1250 m</text>
+    <text x="364" y="246">1600 m</text>
+    <text x="450" y="191">2300 m</text>
+    <text x="536" y="132">4150 m</text>
+  </g>
+  <text x="795" y="436" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5a5f63">Eje vertical: altitud sobre el nivel del mar (m s. n. m.) · Eje horizontal: gradiente geográfico E → O</text>
+</svg>
